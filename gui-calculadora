@@ -1,0 +1,96 @@
+<meta charset="UTF-8">
+
+
+
+<title>Calculadora Online</title>
+<style>
+    body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+    
+        .container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 300px;
+            text-align: center;
+        }
+    
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+    
+        button {
+            margin-top: 20px;
+            padding: 10px;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+    
+        #resultado {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    
+        /* Animação de parabéns */
+        .parabens {
+            font-size: 24px;
+            color: #e91e63;
+            animation: pulse 1s infinite alternate;
+        }
+    
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+</style>
+
+
+
+
+<div class="container">
+    <h2>Calculadora</h2>
+
+    <input id="valor1" type="number" placeholder="Digite a nota A1">
+    <input id="valor2" type="number" placeholder="Digite a nota A5">
+
+    <button onclick="calcular()">Devo 1 brigadeiro para o Gui</button>
+
+    <div id="resultado"><br></div>
+</div>
+
+<script>
+    function calcular() {
+        const v1 = parseFloat(document.getElementById("valor1").value) || 0;
+        const v2 = parseFloat(document.getElementById("valor2").value) || 0;
+
+        const r1 = v1 * 0.4;
+        const r2 = v2 * 0.6;
+        const soma = r1 + r2;
+
+        const resultado = document.getElementById("resultado");
+
+        resultado.innerHTML = "Resultado final: " + soma.toFixed(2);
+
+        if (soma > 6) {
+            resultado.innerHTML + < span id = "jodit_selection_marker_1764634205714_4762654774599352"
+            data - jodit_selection_marker = "start"
+            style = "line-height: 0; display: none;" > < /span>= "<br><span class='parabens'>🎉 Parabéns! 🎉</span > ";
+        }
+    }
+</script>
